@@ -1,0 +1,14 @@
+[Unit]
+Description=Verified offload watch — offload to remote storage below the free-space floor
+After=network.target
+
+[Service]
+Type=oneshot
+# Point these at YOUR checkout and configuration. Credentials come from
+# the environment / your secrets command — never from this unit file.
+Environment=WATCH_PATH=/home/you
+Environment=FREE_FLOOR_PCT=30
+Environment=STATE_DIR=/home/you/space-watch/state
+Environment=OFFLOAD_CMD=/home/you/space-watch/offload.sh
+ExecStart=/usr/bin/python3 /home/you/space-watch/space_watch.py
+TimeoutStartSec=7200

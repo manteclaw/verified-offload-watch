@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the verified offload watch every 3 hours
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=3h
+AccuracySec=1min
+Unit=space-watch.service
+
+[Install]
+WantedBy=timers.target
